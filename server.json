@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "store.chaladshop.www/a2a-mcp-bridge-kit",
-  "title": "A2A<->MCP Bridge Kit — Google A2A Agent Card Validator, Schema Translator & Security Auditor",
-  "description": "Zero-dependency Python CLI and strictly read-only 5-tool stdio MCP server for Google A2A /.well-known/agent.json validation, bidirectional A2A<->MCP schema translation, fail-closed SSRF/auth security auditing (A2M001-A2M010), and SARIF 2.1.0 export.",
+  "title": "A2A<->MCP Bridge Kit \u2014 Google A2A Agent Card Validator, Schema Translator & Security Auditor",
+  "description": "A2A Agent Card validator, A2A-to-MCP bidirectional translator & SSRF security auditor (A2M001-010).",
   "websiteUrl": "https://www.chaladshop.store",
   "repository": {
     "url": "https://github.com/chaladshop/a2a-mcp-bridge-kit",
