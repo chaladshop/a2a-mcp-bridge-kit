@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, CLI, MCP, and red-team security tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Run offline CLI workflows & fail-closed security gates
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m a2a_mcp_bridge_kit.cli self-test
+          python -m a2a_mcp_bridge_kit.cli validate --file examples/healthy_agent_card.json --format table
+          python -m a2a_mcp_bridge_kit.cli a2a-to-mcp --file examples/healthy_agent_card.json --allow lookup_sla_status,summarize_incident --namespace acme --format markdown
+          python -m a2a_mcp_bridge_kit.cli mcp-to-a2a --file examples/sample_mcp_tools.json --endpoint https://bridge.acme.example/a2a/v1 --allow query_invoices,get_sla_report --format json
+          python -m a2a_mcp_bridge_kit.cli audit --file examples/healthy_bridge_audit.json --format table
+          python -m a2a_mcp_bridge_kit.cli plan-route --file examples/healthy_route.json --format markdown
+          python -m a2a_mcp_bridge_kit.cli explain A2M003
+          if python -m a2a_mcp_bridge_kit.cli validate --file examples/insecure_agent_card.json --format sarif; then
+            echo "ERROR: expected insecure_agent_card.json to fail closed"
+            exit 1
+          fi
+      - name: Verify stdio MCP JSON-RPC handshake
+        env:
+          PYTHONPATH: src
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | python -m a2a_mcp_bridge_kit.cli mcp

@@ -1,0 +1,47 @@
+{
+  "name": "Acme Enterprise Support Triage Agent",
+  "description": "Read-only Google A2A agent for inspecting customer support SLA timers and summarizing incident timelines.",
+  "url": "https://agents.acme.example/a2a/v1",
+  "version": "1.2.0",
+  "provider": {
+    "organization": "Acme Cloud Operations",
+    "url": "https://acme.example"
+  },
+  "documentationUrl": "https://docs.acme.example/a2a/support-triage",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": true,
+    "stateTransitionHistory": true
+  },
+  "pushNotificationConfig": {
+    "callbackUrl": "https://hooks.acme.example/a2a/events",
+    "allowedDomains": ["hooks.acme.example"],
+    "signatureHeader": "X-A2A-Signature",
+    "signingAlg": "HMAC-SHA256",
+    "timestampHeader": "X-A2A-Timestamp",
+    "maxSkewSeconds": 180
+  },
+  "authentication": {
+    "schemes": ["OAuth2"],
+    "scopes": ["support:tickets:read", "support:sla:read"],
+    "tokenUrl": "https://auth.acme.example/oauth/token"
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "lookup_sla_status",
+      "name": "Lookup SLA Status",
+      "description": "Return current SLA timer, priority tier, and escalation status for a ticket ID.",
+      "tags": ["support", "sla", "read-only"],
+      "examples": ["Check SLA timer for ticket INC-4021"]
+    },
+    {
+      "id": "summarize_incident",
+      "name": "Summarize Incident Timeline",
+      "description": "Generate a deterministic timeline summary of incident milestones in read-only mode.",
+      "tags": ["incident", "summary"],
+      "examples": ["Summarize incident INC-4021 for executive briefing"]
+    }
+  ]
+}

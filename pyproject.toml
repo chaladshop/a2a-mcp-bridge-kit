@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaladshop-a2a-mcp-bridge-kit"
+version = "1.0.0"
+description = "Zero-dependency Google A2A Agent Card (/.well-known/agent.json) validator, bidirectional A2A<->MCP schema translator, fail-closed SSRF/auth security auditor (A2M001-A2M010), SARIF 2.1.0 exporter, and 5-tool read-only stdio MCP server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{name = "Chaladshop AI Tools", email = "hello@chaladshop.store"}]
+keywords = ["a2a", "mcp", "agent-card", "federation", "ssrf", "security", "sarif", "python", "ai-agents"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://www.chaladshop.store"
+Repository = "https://github.com/chaladshop/a2a-mcp-bridge-kit"
+Issues = "https://github.com/chaladshop/a2a-mcp-bridge-kit/issues"
+
+[project.scripts]
+a2a-mcp-bridge = "a2a_mcp_bridge_kit.cli:main"
+chaladshop-a2a-mcp-bridge-kit = "a2a_mcp_bridge_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

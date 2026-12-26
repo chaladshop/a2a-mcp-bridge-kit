@@ -1,0 +1,66 @@
+{
+  "budget": {
+    "timeout_ms": 45000,
+    "max_hops": 3,
+    "max_fanout": 3,
+    "max_total_tasks": 12
+  },
+  "allowlist": ["intake_router", "sla_inspector", "billing_auditor"],
+  "agents": [
+    {
+      "agent_id": "intake_router",
+      "hop_timeout_ms": 5000,
+      "agent_card": {
+        "name": "Intake Router Agent",
+        "description": "Classifies inbound customer queries into support and billing tracks.",
+        "url": "https://intake.acme.example/a2a/v1",
+        "version": "1.0.0",
+        "capabilities": {"streaming": false, "pushNotifications": false},
+        "authentication": {"schemes": ["OAuth2"], "scopes": ["intake:read"]},
+        "defaultInputModes": ["application/json", "text/plain"],
+        "defaultOutputModes": ["application/json"],
+        "skills": [
+          {"id": "classify_request", "name": "Classify Request", "description": "Classify query category."}
+        ]
+      }
+    },
+    {
+      "agent_id": "sla_inspector",
+      "hop_timeout_ms": 10000,
+      "agent_card": {
+        "name": "SLA Inspector Agent",
+        "description": "Checks ticket SLA compliance read-only.",
+        "url": "https://sla.acme.example/a2a/v1",
+        "version": "1.0.0",
+        "capabilities": {"streaming": false, "pushNotifications": false},
+        "authentication": {"schemes": ["OAuth2"], "scopes": ["sla:read"]},
+        "defaultInputModes": ["application/json"],
+        "defaultOutputModes": ["application/json", "text/markdown"],
+        "skills": [
+          {"id": "lookup_sla_status", "name": "Lookup SLA Status", "description": "Inspect SLA timer."}
+        ]
+      }
+    },
+    {
+      "agent_id": "billing_auditor",
+      "hop_timeout_ms": 12000,
+      "agent_card": {
+        "name": "Billing Auditor Agent",
+        "description": "Verifies account billing standing read-only.",
+        "url": "https://billing.acme.example/a2a/v1",
+        "version": "1.0.0",
+        "capabilities": {"streaming": false, "pushNotifications": false},
+        "authentication": {"schemes": ["mTLS"], "scopes": ["billing:read"]},
+        "defaultInputModes": ["application/json"],
+        "defaultOutputModes": ["application/json"],
+        "skills": [
+          {"id": "inspect_invoice_status", "name": "Inspect Invoice Status", "description": "Read invoice status."}
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {"from": "intake_router", "to": "sla_inspector", "timeout_ms": 10000},
+    {"from": "intake_router", "to": "billing_auditor", "timeout_ms": 12000}
+  ]
+}

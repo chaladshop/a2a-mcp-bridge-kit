@@ -1,0 +1,52 @@
+{
+  "bridge_config": {
+    "timeout_ms": 30000,
+    "max_hops": 3,
+    "max_fanout": 4,
+    "max_total_tasks": 16,
+    "read_only_only": true,
+    "allowlist": ["lookup_sla_status", "query_invoices"],
+    "tls": {
+      "verify_tls": true,
+      "min_tls_version": "1.3"
+    }
+  },
+  "agent_cards": [
+    {
+      "name": "Acme Enterprise Support Triage Agent",
+      "description": "Read-only Google A2A agent for inspecting customer support SLA timers.",
+      "url": "https://agents.acme.example/a2a/v1",
+      "version": "1.2.0",
+      "capabilities": {"streaming": false, "pushNotifications": false, "stateTransitionHistory": true},
+      "authentication": {
+        "schemes": ["OAuth2"],
+        "scopes": ["support:sla:read"],
+        "tokenUrl": "https://auth.acme.example/oauth/token"
+      },
+      "defaultInputModes": ["application/json", "text/plain"],
+      "defaultOutputModes": ["application/json"],
+      "skills": [
+        {
+          "id": "lookup_sla_status",
+          "name": "Lookup SLA Status",
+          "description": "Inspect SLA timer and escalation status in read-only mode."
+        }
+      ]
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "query_invoices",
+      "description": "Read-only FinOps lookup for customer invoice status.",
+      "annotations": {"readOnlyHint": true, "destructiveHint": false},
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {"type": "string", "maxLength": 64}
+        },
+        "required": ["account_id"]
+      }
+    }
+  ]
+}

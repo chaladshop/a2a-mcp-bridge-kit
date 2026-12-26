@@ -1,0 +1,52 @@
+{
+  "tools": [
+    {
+      "name": "query_invoices",
+      "description": "Read-only FinOps lookup for customer invoice status and billing cycle totals.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Customer account identifier."
+          },
+          "fiscal_quarter": {
+            "type": "string",
+            "enum": ["Q1", "Q2", "Q3", "Q4"]
+          }
+        },
+        "required": ["account_id"]
+      }
+    },
+    {
+      "name": "get_sla_report",
+      "description": "Fetch read-only monthly uptime and SLA compliance percentages.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Service slug to inspect."
+          }
+        },
+        "required": ["service_name"]
+      }
+    }
+  ]
+}
