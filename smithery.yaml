@@ -1,0 +1,13 @@
+build:
+  dockerfile: Dockerfile
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+  commandFunction: |-
+    () => ({
+      command: 'python3',
+      args: ['-m', 'a2a_mcp_bridge_kit.cli', 'mcp'],
+      env: { PYTHONPATH: '/app/src' }
+    })
