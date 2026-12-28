@@ -3,8 +3,13 @@
 **Zero-dependency Python (`>=3.11`) CLI and strictly read-only 5-tool stdio MCP server for Google A2A (`/.well-known/agent.json`) validation, bidirectional A2A↔MCP schema translation, fail-closed SSRF/auth security auditing (`A2M001`–`A2M010`), federated DAG route verification, and SARIF 2.1.0 export.**
 
 [![Python >=3.11](https://img.shields.io/badge/python-%3E%3D3.11-blue.svg)](https://www.python.org/)
+[![PyPI](https://img.shields.io/pypi/v/chaladshop-a2a-mcp-bridge-kit.svg)](https://pypi.org/project/chaladshop-a2a-mcp-bridge-kit/)
 [![Dependencies: 0](https://img.shields.io/badge/runtime%20deps-0%20(stdlib%20only)-brightgreen.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+![a2a-mcp-bridge-kit live demo](https://www.chaladshop.store/demos/media/demo-a2a-mcp-bridge-kit.gif)
+
+[Watch Narrated HD Demo (MP4)](https://www.chaladshop.store/demos/media/demo-a2a-mcp-bridge-kit.mp4) · [PyPI Package](https://pypi.org/project/chaladshop-a2a-mcp-bridge-kit/) · [Storefront](https://www.chaladshop.store)
 
 ---
 
